@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Selecione seu perfil Netflix e comece a assistir">
+    <meta name="theme-color" content="#141414">
+    <title>Netflix - Quem está assistindo?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Botão de toggle dark/light mode -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar entre modo escuro e claro">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-text">Modo Escuro</span>
+    </button>
+
+   <main>
+    <h1>Quem está assistindo?</h1>
+    <section>
+        <ul class="profiles">
+            <li class="profile" data-name="Vania" data-img="/assets/Perfil 1.jpg">
+                <img src="/assets/Perfil 1.jpg">
+                <p>Vania</p>
+            </li>
+            <li class="profile" data-name="Adriana" data-img="/assets/Perfil 2.jpg">
+                <img src="/assets/Perfil 2.jpg">
+                <p>Adriana</p>
+            </li>
+            <li class="profile" data-name="Lolo" data-img="/assets/Perfil 3.jpg">
+                <img src="/assets/Perfil 3.jpg">
+                <p>Lolo</p>
+            </li>
+        </ul>
+    </section>       
+
+   </main>
+
+   <!-- Script para funcionalidade dark/light mode -->
+   <script src="script.js"></script>
+</body>
+</html>

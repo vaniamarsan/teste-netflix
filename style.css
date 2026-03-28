@@ -1,0 +1,495 @@
+/* Reset de margens e preenchimentos para todos os elementos */
+* {
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove preenchimento padrão */
+    box-sizing: border-box; /* Inclui borda e preenchimento na largura/altura total */
+}
+
+/* Estilos para o corpo da página */
+body {
+    background-color: #141414; /* Cor de fundo escura típica da Netflix */
+    color: #ffffff; /* Cor do texto branca */
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif; /* Família de fontes moderna */
+    font-size: 16px; /* Tamanho base da fonte */
+    line-height: 1.6; /* Altura da linha para melhor legibilidade */
+    -webkit-font-smoothing: antialiased; /* Suavização de fonte em navigadores webkit */
+    -moz-osx-font-smoothing: grayscale; /* Suavização de fonte em Firefox */
+}
+
+/* Estilos para o elemento main */
+main {
+    display: flex; /* Usa flexbox para layout */
+    flex-direction: column; /* Direção vertical */
+    align-items: center; /* Alinha itens ao centro horizontalmente */
+    justify-content: center; /* Alinha itens ao centro verticalmente */
+    min-height: 100vh; /* Altura mínima de 100% da viewport */
+    padding: 20px; /* Preenchimento interno */
+    background: linear-gradient(135deg, #141414 0%, #1a1a1a 100%); /* Gradiente de fundo */
+}
+
+/* Estilos para o título h1 */
+h1 {
+    font-size: 3.5rem; /* Tamanho grande da fonte */
+    font-weight: 700; /* Peso da fonte negrito */
+    margin-bottom: 60px; /* Margem inferior */
+    text-align: center; /* Alinhamento central do texto */
+    letter-spacing: 2px; /* Espaçamento entre letras */
+    animation: fadeIn 0.8s ease-in; /* Animação de entrada */
+    word-wrap: break-word; /* Quebra palavras muito longas */
+}
+
+/* Estilos para a seção */
+section {
+    width: 100%; /* Largura total */
+    display: flex; /* Usa flexbox */
+    justify-content: center; /* Centraliza horizontalmente */
+}
+
+/* Estilos para a lista de perfis */
+.profiles {
+    list-style: none; /* Remove marcadores da lista */
+    display: flex; /* Layout flexível */
+    gap: 40px; /* Espaço entre itens */
+    flex-wrap: wrap; /* Permite quebra de linha */
+    justify-content: center; /* Centraliza itens */
+    max-width: 1200px; /* Largura máxima */
+}
+
+/* Estilos para cada perfil */
+.profile {
+    display: flex; /* Layout flexível */
+    flex-direction: column; /* Direção vertical */
+    align-items: center; /* Alinha ao centro */
+    cursor: pointer; /* Cursor de ponteiro */
+    transition: all 0.3s ease; /* Transição suave */
+    animation: slideUp 0.6s ease-out; /* Animação de entrada */
+    /* Otimizado para touch em dispositivos móveis */
+    -webkit-touch-callout: none; /* Remove callout em iOS */
+    user-select: none; /* Evita seleção de texto */
+}
+
+/* Estilos para as imagens dos perfis */
+.profile img {
+    width: 180px; /* Largura da imagem */
+    height: 180px; /* Altura da imagem */
+    object-fit: cover; /* Ajusta imagem sem distorcer */
+    border-radius: 8px; /* Bordas arredondadas */
+    border: 3px solid transparent; /* Borda transparente */
+    transition: all 0.3s ease; /* Transição suave */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Sombra */
+    display: block; /* Remove espaço em branco abaixo da imagem */
+}
+
+/* Estilos para imagens no hover */
+.profile:hover img {
+    transform: scale(1.05); /* Aumenta ligeiramente */
+    border-color: #fffafa; /* Borda vermelha da Netflix */
+    box-shadow: 0 12px 24px rgb(253, 252, 252); /* Sombra vermelha */
+    filter: brightness(1.1); /* Aumenta brilho */
+}
+
+/* Estilos para touch (mobile) */
+@media (hover: none) and (pointer: coarse) {
+    .profile:active img {
+        transform: scale(0.98);
+        border-color: #e50914;
+    }
+}
+
+/* Estilos para os parágrafos dos perfis */
+.profile p {
+    margin-top: 20px; /* Margem superior */
+    font-size: 1.4rem; /* Tamanho da fonte */
+    font-weight: 500; /* Peso médio */
+    text-align: center; /* Alinhamento central */
+    transition: all 0.3s ease; /* Transição suave */
+    color: #d1d1d1; /* Cor cinza clara */
+}
+
+/* Estilos para parágrafos no hover */
+.profile:hover p {
+    color: #e50914; /* Cor vermelha */
+    transform: translateY(-5px); /* Move para cima */
+    font-weight: 700; /* Peso negrito */
+}
+
+/* Animação de fade-in */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Opacidade inicial */
+        transform: translateY(-30px); /* Posição inicial */
+    }
+    to {
+        opacity: 1; /* Opacidade final */
+        transform: translateY(0); /* Posição final */
+    }
+}
+
+/* Animação de slide-up */
+@keyframes slideUp {
+    from {
+        opacity: 0; /* Opacidade inicial */
+        transform: translateY(40px); /* Posição inicial */
+    }
+    to {
+        opacity: 1; /* Opacidade final */
+        transform: translateY(0); /* Posição final */
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE PARA DIFERENTES DISPOSITIVOS
+   ======================================== */
+
+/* Extra pequeno (Celulares muito pequenos - até 360px) */
+@media (max-width: 360px) {
+    main {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    .profiles {
+        gap: 12px;
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+        border-radius: 6px;
+    }
+
+    .profile p {
+        font-size: 0.85rem;
+        margin-top: 8px;
+    }
+}
+
+/* Pequeno (Celulares padrão - 361px a 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+    main {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+
+    .profiles {
+        gap: 15px;
+    }
+
+    .profile img {
+        width: 120px;
+        height: 120px;
+        border-radius: 6px;
+    }
+
+    .profile p {
+        font-size: 0.9rem;
+        margin-top: 10px;
+    }
+}
+
+/* Pequeno Landscape (Celulares em modo paisagem - até 768px altura) */
+@media (max-width: 768px) and (orientation: landscape) {
+    main {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+    }
+
+    .profiles {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .profile img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .profile p {
+        font-size: 0.85rem;
+        margin-top: 8px;
+    }
+}
+
+/* Médio (Tablets pequenos - 481px a 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    main {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+
+    .profiles {
+        gap: 25px;
+    }
+
+    .profile img {
+        width: 150px;
+        height: 150px;
+        border-radius: 8px;
+    }
+
+    .profile p {
+        font-size: 1.1rem;
+        margin-top: 15px;
+    }
+}
+
+/* Médio Landscape (Tablets em modo paisagem) */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+    main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+
+    .profiles {
+        gap: 30px;
+    }
+
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile p {
+        font-size: 1rem;
+        margin-top: 12px;
+    }
+}
+
+/* Grande (Tablets grandes e iPads - 769px a 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    main {
+        padding: 30px;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 50px;
+    }
+
+    .profiles {
+        gap: 35px;
+    }
+
+    .profile img {
+        width: 160px;
+        height: 160px;
+        border-radius: 8px;
+    }
+
+    .profile p {
+        font-size: 1.2rem;
+        margin-top: 18px;
+    }
+}
+
+/* Extra grande (Desktops e TV - 1025px em diante) */
+@media (min-width: 1025px) {
+    main {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 60px;
+    }
+
+    .profiles {
+        gap: 40px;
+        max-width: 1200px;
+    }
+
+    .profile img {
+        width: 180px;
+        height: 180px;
+        border-radius: 8px;
+    }
+
+    .profile p {
+        font-size: 1.4rem;
+        margin-top: 20px;
+    }
+}
+
+/* Ultra grande (Monitores grandes - 1441px em diante) */
+@media (min-width: 1441px) {
+    main {
+        padding: 50px 40px;
+    }
+
+    h1 {
+        font-size: 4rem;
+        margin-bottom: 70px;
+        letter-spacing: 3px;
+    }
+
+    .profiles {
+        gap: 50px;
+        max-width: 1400px;
+    }
+
+    .profile img {
+        width: 200px;
+        height: 200px;
+        border-radius: 12px;
+    }
+
+    .profile p {
+        font-size: 1.6rem;
+        margin-top: 25px;
+    }
+}
+
+/* ========================================
+   DARK/LIGHT MODE STYLES
+   ======================================== */
+
+/* Botão de toggle do tema */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 50px;
+    padding: 12px 20px;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle:hover {
+    background: rgba(229, 9, 20, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.3);
+}
+
+.theme-toggle:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.theme-icon {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: scale(1.1);
+}
+
+.theme-text {
+    display: none; /* Esconde texto sempre */
+}
+
+/* Responsividade do botão toggle */
+@media (max-width: 480px) {
+    .theme-toggle {
+        top: 15px;
+        right: 15px;
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    .theme-icon {
+        font-size: 16px;
+    }
+}
+
+/* LIGHT MODE STYLES */
+body.light-mode {
+    background-color: #f5f5f5;
+    color: #141414;
+}
+
+body.light-mode main {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+}
+
+body.light-mode h1 {
+    color: #141414;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .profile p {
+    color: #666666;
+}
+
+body.light-mode .profile:hover p {
+    color: #e50914;
+}
+
+body.light-mode .profile img {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+body.light-mode .profile:hover img {
+    border-color: #e50914;
+    box-shadow: 0 12px 24px rgba(229, 9, 20, 0.4);
+}
+
+/* Botão toggle no light mode */
+body.light-mode .theme-toggle {
+    background: rgba(255, 255, 255, 0.9);
+    color: #141414;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .theme-toggle:hover {
+    background: rgba(229, 9, 20, 0.1);
+}
+
+/* Animações suaves para transição de tema */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Foco acessível */
+.theme-toggle:focus {
+    outline: 2px solid #e50914;
+    outline-offset: 2px;
+}
+
+/* Reduzir movimento para usuários que preferem */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .theme-toggle {
+        transition: none;
+    }
+
+    .theme-toggle:hover {
+        transform: none;
+    }
+}
